@@ -1,6 +1,6 @@
 export type RequestBonusRequestDTO = Array<string>;
 
-export type RequestBonusResponseDTO = { success: boolean };
+export type RequestBonusResponseDTO = Array<{ year: string }>;
 
 export type GetYearsListResponseDTO = Array<string>;
 

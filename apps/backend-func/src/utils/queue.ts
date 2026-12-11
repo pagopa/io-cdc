@@ -26,12 +26,14 @@ export class QueueStorage {
 
   queueServiceClient: QueueServiceClient;
 
-  constructor(config: Config) {
+  constructor(
+    config: Config,
+    queueServiceClient = new QueueServiceClient(
+      config.STORAGE_ACCOUNT__queueServiceUri,
+      new DefaultAzureCredential(),
+    ),
+  ) {
     this.config = config;
-    const credential = new DefaultAzureCredential();
-    this.queueServiceClient = new QueueServiceClient(
-      this.config.STORAGE_ACCOUNT__queueServiceUri,
-      credential,
-    );
+    this.queueServiceClient = queueServiceClient;
   }
 }

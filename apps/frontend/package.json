@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:cdc": "VITE_BASE_URL=http://127.0.0.1:3001 VITE_CLOSE_DEEPLINK=iossoapi://cancel VITE_ANALYTICS_ENABLE=false vite --mode cdc-local --host 127.0.0.1 --port 5173 --strictPort",
+    "dev:registration": "VITE_BASE_URL=http://127.0.0.1:7072/api/v1 VITE_CLOSE_DEEPLINK=iossoapi://cancel VITE_ANALYTICS_ENABLE=false vite --mode cdc-local --host 127.0.0.1 --port 5173 --strictPort",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",

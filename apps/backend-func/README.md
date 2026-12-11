@@ -70,7 +70,67 @@ pnpm start
 
 ## Integration test
 
-not yet included
+### Submit a registration from the web UI (local only)
+
+The [local registration profile](./local-registration) runs the application's
+authorize, years and card-request HTTP handlers on port **7072**, alongside
+dedicated Redis, Cosmos DB Emulator and Azurite containers. Only the citizen
+session and the IO Services activation are fixtures. The queue consumer is
+deliberately not registered: nothing is sent to the issuer and no card is
+assigned automatically. No Azure credentials or changes to `local.settings.json` are needed.
+
+With Docker Compose and Azure Functions Core Tools v4 installed, from
+`apps/backend-func` (after the usual dependency install and code generation):
+
+```sh
+pnpm exec tsc
+cd local-registration
+mkdir -p -m 700 .local
+test -f .local/key || openssl rand -base64 32 > .local/key
+export CDC_LOCAL_KEY="$(cat .local/key)"
+docker compose up -d
+node control.mjs init
+node control.mjs start
+```
+
+If Cosmos is still starting, wait for the emulator and rerun `init`. In a
+second terminal at the `io-cdc` root, start `pnpm --filter frontend dev:registration`.
+Use an iOS Simulator or a browser on the same Mac (loopback URLs). Do **not**
+start `cdc-fase2-test-be` for this test.
+
+- **Browser:** from `local-registration`, use
+  `open "http://127.0.0.1:5173/authorize?id=$(node control.mjs session)"`.
+- **IO:** with the app targeting the IO mock, from the sibling `io-app` checkout:
+
+  ```sh
+  export CDC_LOCAL_PROFILE="$(cd ../io-cdc/apps/backend-func/local-registration && pwd)"
+  test -d "$CDC_LOCAL_PROFILE" && pnpm --filter @io-app/dev-api-server dev:cdc-web
+  ```
+
+  Open **Servizi > Carta Della Cultura > Vai al servizio**. The IO mock hands
+  off a fresh single-use fixture after each validated local FIMS flow.
+  With an assignment it opens the usage dashboard (assigned cards, no spending
+  credit or vouchers); otherwise it opens registration. Unused IDs expire in 30 minutes.
+
+Select an available year and press **Continua**. For 2024, expect
+`POST /api/v1/card-requests` to return `201 [{"year":"2024"}]`. From
+`local-registration`, run `node control.mjs verify 2024` to compare the
+Cosmos audit with the pending queue message without consuming it. Re-entering
+with a new session for the same citizen should show that year as already requested.
+The wallet remains empty until you explicitly simulate the issuer decision:
+
+```sh
+node control.mjs assign 2023
+curl -fsS http://127.0.0.1:3000/api/cdc-support/v1/status
+```
+
+Use an actually submitted year. The command checks the audit and pending
+message and records that year once in the dedicated Redis emulator. It does
+not consume the message, contact the real issuer or issue spending credit.
+Pull down to refresh **Portafoglio** in IO. The expiry is a local fixture.
+
+Stop the web and Function processes with Ctrl-C; `docker compose stop` in the
+same shell as `up` stops just these emulators and preserves the test records.
 
 ### Testing models
 

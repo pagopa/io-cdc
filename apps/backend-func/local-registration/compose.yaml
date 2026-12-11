@@ -1,0 +1,24 @@
+name: cdc-local-registration
+services:
+  cosmos:
+    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-preview
+    environment:
+      ENABLE_EXPLORER: "false"
+      ENABLE_TELEMETRY: "false"
+      GATEWAY_PUBLIC_ENDPOINT: "127.0.0.1:18081"
+      KEY_FILE: /run/local-key
+    volumes:
+      - ./.local/key:/run/local-key:ro
+    ports:
+      - "127.0.0.1:18081:8081"
+  redis:
+    image: redis:7
+    ports:
+      - "127.0.0.1:16379:6379"
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite@sha256:647c63a91102a9d8e8000aab803436e1fc85fbb285e7ce830a82ee5d6661cf37
+    environment:
+      AZURITE_ACCOUNTS: "localcdc:${CDC_LOCAL_KEY:?Set CDC_LOCAL_KEY from .local/key}"
+    ports:
+      - "127.0.0.1:11000:10000"
+      - "127.0.0.1:11001:10001"

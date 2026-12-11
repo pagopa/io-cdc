@@ -60,7 +60,7 @@ export const appApi = createApi({
       keepUnusedDataFor: 3600,
     }),
     requestBonus: builder.mutation<RequestBonusResponseDTO, RequestBonusRequestDTO>({
-      query: () => 'card-requests',
+      query: (years) => ({ url: 'card-requests', method: 'POST', body: years }),
     }),
     // DASHBOARD APP APIS
     getVoucherById: builder.query<GetBonusByIdResponseDTO, string>({

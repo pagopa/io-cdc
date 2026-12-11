@@ -1,0 +1,6 @@
+{
+  "name": "cdc-local-registration",
+  "private": true,
+  "type": "module",
+  "main": "functions.mjs"
+}
