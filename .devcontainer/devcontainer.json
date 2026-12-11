@@ -39,7 +39,6 @@
             "label": "redis"
         }
     },
-    "postCreateCommand": "bash .devcontainer/post-create.sh",
     "customizations": {
         "vscode": {
             "extensions": [
