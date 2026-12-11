@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/workspaces/io-cdc:cached
+      - node_modules:/workspaces/io-cdc/node_modules
+      - pnpm-store:/home/node/.local/share/pnpm
+    command: sleep infinity
+    depends_on:
+      - azurite
+      - redis
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    # 0.0.0.0 so other containers can reach it; --loose/--skipApiVersionCheck for newer SDK versions
+    command: azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --location /data --loose --skipApiVersionCheck
+    volumes:
+      - azurite-data:/data
+
+  redis:
+    image: redis:7-alpine
+    # The app config requires a non-empty REDIS_PASSWORD
+    command: redis-server --requirepass local
+
+volumes:
+  node_modules:
+  pnpm-store:
+  azurite-data:

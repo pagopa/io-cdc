@@ -1,0 +1,53 @@
+{
+    "name": "io-cdc",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/io-cdc",
+    "remoteUser": "node",
+    "features": {
+        "ghcr.io/devcontainers/features/azure-cli:1": {}
+    },
+    "forwardPorts": [
+        7071,
+        7072,
+        5173,
+        "azurite:10000",
+        "azurite:10001",
+        "azurite:10002",
+        "redis:6379"
+    ],
+    "portsAttributes": {
+        "7071": {
+            "label": "backend-func"
+        },
+        "7072": {
+            "label": "support-func"
+        },
+        "5173": {
+            "label": "frontend (vite)"
+        },
+        "10000": {
+            "label": "azurite blob"
+        },
+        "10001": {
+            "label": "azurite queue"
+        },
+        "10002": {
+            "label": "azurite table"
+        },
+        "6379": {
+            "label": "redis"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-azuretools.vscode-azurefunctions",
+                "esbenp.prettier-vscode",
+                "dbaeumer.vscode-eslint",
+                "arcanis.vscode-zipfs",
+                "vitest.explorer"
+            ]
+        }
+    }
+}
