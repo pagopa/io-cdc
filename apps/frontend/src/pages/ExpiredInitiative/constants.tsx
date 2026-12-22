@@ -18,8 +18,8 @@ type ExpiredInitiativeConfig = Record<
 >;
 
 export const DEFAULT_CONFIG: ExpiredInitiativeConfig[number] = {
-  image: 'timeout',
-  title: 'Il periodo per richiedere la Carta della Cultura è terminato',
+  image: 'umbrella',
+  title: 'L’iniziativa non è più disponibile',
   description: null,
   trackName: 'CDC_INITIATIVE_EXPIRED',
   trackProperties: {

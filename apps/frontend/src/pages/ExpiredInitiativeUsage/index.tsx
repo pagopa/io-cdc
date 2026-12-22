@@ -1,18 +1,23 @@
+import { Icon } from '@io-cdc/ui';
 import { Button, Stack, Typography } from '@mui/material';
+import { useEffect } from 'react';
+import { trackWebviewEvent } from '../../utils/trackEvent';
 
 const ExpiredInitiativeUsage = () => {
-  // useEffect(() => {
-  // trackWebviewEvent(trackName, trackProperties);
-  // }, []);
+  useEffect(() => {
+    trackWebviewEvent('CDC_INITIATIVE_EXPIRED', {
+      already_requested: 'yes',
+      event_category: 'KO',
+    });
+  }, []);
 
   return (
     <Stack justifyContent="center" alignItems="center" height="100%" gap={4} padding={2}>
-      {/* <Icon name={image} sx={{ width: 60, height: 60 }} /> */}
+      <Icon name="umbrella" sx={{ width: 60, height: 60 }} />
       <Stack gap={1} justifyContent="center" alignItems="center">
         <Typography variant="h4" textAlign="center">
-          Iniziativa chiusa
+          L’iniziativa non è più disponibile
         </Typography>
-        {/* {description && <Typography textAlign="center">{description}</Typography>} */}
       </Stack>
       <Button
         onClick={() => window.location.replace(import.meta.env.VITE_CLOSE_DEEPLINK)}
